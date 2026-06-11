@@ -17,6 +17,8 @@ Route::post('/logout', [AuthController::class, 'logout']);
 Route::get('/', [DashboardController::class, 'index'])->middleware(CheckLogin::class);
 Route::get('/notes', [NoteController::class, 'index'])->middleware(CheckLogin::class);
 Route::post('/notes', [NoteController::class, 'store'])->middleware(CheckLogin::class);
+Route::get('/notes/{id}', [NoteController::class, 'show'])->middleware(CheckLogin::class);
+
 Route::get('/quiz', [QuizController::class, 'index'])->middleware(CheckLogin::class);
 Route::get('/show-quiz', [QuizController::class, 'show'])->middleware(CheckLogin::class);
 

@@ -56,6 +56,11 @@
                     </p>
 
                     <div class="flex gap-2 mt-4">
+                        <a href="/notes/{{ $note['id'] }}">
+                            <x-button>
+                                Detail
+                            </x-button>
+                        </a>
                         <x-button>
                             Ringkas AI
                         </x-button>

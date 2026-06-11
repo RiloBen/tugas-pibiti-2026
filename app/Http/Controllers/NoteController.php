@@ -33,4 +33,18 @@ class NoteController extends Controller
 
         return redirect('/notes');
     }
+
+    public function show(int $id) {
+        $notes = session('notes', []);
+        $note = collect($notes)->firstWhere('id', (int) $id);
+
+        if (!$note) {
+            abort(404);
+        }
+
+        return view('notes.show', [
+            'note' => $note
+        ]);
+
+    }
 }
