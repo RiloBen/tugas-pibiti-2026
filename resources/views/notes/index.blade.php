@@ -9,24 +9,26 @@
     <p class="text-slate-500 mt-2 dark:text-slate-400">
         Kelola materi belajar dan buat ringkasan cerdas dengan bantuan AI.
     </p>
+    <form method="POST" action="/notes">
+        @csrf
+        <x-card>
+            <h3 class="text-lg font-bold mb-6">Buat Catatan Baru</h3>
 
-    <x-card>
-        <h3 class="text-lg font-bold mb-6">Buat Catatan Baru</h3>
+            <div class="space-y-4">
+                <div>
+                    <label class="block mb-2">Judul Catatan</label>
+                    <input type="text" name="title" class="w-full border border-slate-300 bg-white text-slate-900 rounded-lg px-4 py-2 dark:bg-slate-950 dark:border-slate-700 dark:text-slate-100">
+                </div>
 
-        <div class="space-y-4">
-            <div>
-                <label class="block mb-2">Judul Catatan</label>
-                <input type="text" name="title" class="w-full border border-slate-300 bg-white text-slate-900 rounded-lg px-4 py-2 dark:bg-slate-950 dark:border-slate-700 dark:text-slate-100">
+                <div>
+                    <label class="block mb-2">Isi Materi</label>
+                    <textarea rows="6" name="content" class="w-full border border-slate-300 bg-white text-slate-900 rounded-lg px-4 py-2 dark:bg-slate-950 dark:border-slate-700 dark:text-slate-100"></textarea>
+                </div>
             </div>
 
-            <div>
-                <label class="block mb-2">Isi Materi</label>
-                <textarea rows="6" name="content" class="w-full border border-slate-300 bg-white text-slate-900 rounded-lg px-4 py-2 dark:bg-slate-950 dark:border-slate-700 dark:text-slate-100"></textarea>
-            </div>
-        </div>
-
-        <x-button>Simpan</x-button>
-    </x-card>
+            <x-button>Simpan</x-button>
+        </x-card>
+    </form>
 
     <x-card>
         <h3 class="text-lg font-semibold mb-4">Unggah Dokumen</h3>
@@ -42,6 +44,40 @@
         <h3 class="text-xl font-bold mb-4">Daftar Catatan</h3>
 
         <div class="space-y-4">
+
+            @forelse ($notes as $note)
+                <x-card>
+                    <h4 class="font-semibold">
+                        {{ $note['title'] }}
+                    </h4>
+
+                    <p class="text-slate-500 mt-2 dark:text-slate-400">
+                        {{ $note['content'] }}
+                    </p>
+
+                    <div class="flex gap-2 mt-4">
+                        <x-button>
+                            Ringkas AI
+                        </x-button>
+
+                        <x-button class="bg-emerald-600">
+                            Kuis AI
+                        </x-button>
+
+                        <x-button class="bg-red-600">
+                            Hapus
+                        </x-button>
+                    </div>
+                </x-card>
+    
+            @empty
+                <x-card>
+                    <p class="text-slate-500 dark:text-slate-400">
+                        Belum ada catatan
+                    </p>
+                </x-card>
+            @endforelse
+{{-- 
             <x-card>
                 <h4 class="font-semibold">
                     Dasar Laravel Framework
@@ -88,7 +124,7 @@
                         Hapus
                     </x-button>
                 </div>
-            </x-card>
+            </x-card> --}}
         </div>
     </div>
 </div>
